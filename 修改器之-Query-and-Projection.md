@@ -10,5 +10,18 @@ db.inventory.find( { qty: { $in: [ 5, 15 ] } } )  //$in操作符
 
 db.inventory.find( { qty: { $nin: [ 5, 15 ] } } )  //$nin操作符
 
+## 逻辑符
+![](https://github.com/syg13579/mongo_note/blob/master/logical1.jpeg)
+
+例子如下：
+
+db.inventory.find( { $or: [ { quantity: { $lt: 20 } }, { price: 10 } ] } )  //$or操作符
+
+db.inventory.find( { $and: [ { price: { $ne: 1.99 } }, { price: { $exists: true } } ] } )  //$and操作符
+
+db.inventory.find( { price: { $not: { $gt: 1.99 } } } )   //$not操作符
+
+db.inventory.find( { $nor: [ { price: 1.99 }, { sale: true } ]  } )   //$nor操作符
+
 
 
