@@ -34,9 +34,24 @@ $type对应的类型如下：
 
 ![](https://github.com/syg13579/mongo_note/blob/master/element_type.jpeg)
 
-db.addressBook.find( { "zipCode" : { $type : 2 } } );    //<BSON type number>
+db.addressBook.find( { "zipCode" : { $type : 2 } } );    //BSON type number
 
-db.addressBook.find( { "zipCode" : { $type : "string" } } );  //<String alias> 
+db.addressBook.find( { "zipCode" : { $type : "string" } } );  //String alias
+
+## 诊断符
+![](https://github.com/syg13579/mongo_note/blob/master/evalution.jpeg)
+
+* $mod  : 取模操作
+* regex  : 正则表达式
+
+例子如下：
+   db.inventory.find( { qty: { $mod: [ 4, 0 ] } } )   //查找 除4余0的结果
+
+   { name: { $regex: /acme.*corp/i} } 
+
+   { name: { $regex: /acme.*corp/, $options: 'i'} }
+
+   { name: { $regex: 'acme.*corp', $options: 'i'} }
 
 
 
