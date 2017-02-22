@@ -23,5 +23,22 @@ db.inventory.find( { price: { $not: { $gt: 1.99 } } } )   //$not操作符
 
 db.inventory.find( { $nor: [ { price: 1.99 }, { sale: true } ]  } )   //$nor操作符
 
+## 元素操作符
+![](https://github.com/syg13579/mongo_note/blob/master/element1.jpeg)
+
+例子如下：
+
+Syntax:{field:{$exists:<boolean>}}     db.inventory.find({qty:{ $exists: true}})   //$exists操作符
+
+$type对应的类型如下：
+
+![](https://github.com/syg13579/mongo_note/blob/master/element_type.jpeg)
+
+db.addressBook.find( { "zipCode" : { $type : 2 } } );    //<BSON type number>
+
+db.addressBook.find( { "zipCode" : { $type : "string" } } );  //<String alias> 
+
+
+
 
 
