@@ -58,7 +58,7 @@ db.addressBook.find( { "zipCode" : { $type : "string" } } );  //String alias
 
 格式：
 
-'{ <field>: { $all: [ <value1> , <value2> ... ] } }'
+`{ <field>: { $all: [ <value1> , <value2> ... ] } }`
 
 例子如下：
 
@@ -68,21 +68,21 @@ db.addressBook.find( { "zipCode" : { $type : "string" } } );  //String alias
 
 格式：
 
-'{ <field>: { $elemMatch: { <query1>, <query2>, ... } } }'
+`{ <field>: { $elemMatch: { <query1>, <query2>, ... } } }`
 
 例子如下：
 
-'{ results: { $elemMatch: { $gte: 80, $lt: 85 } } }'
+`{ results: { $elemMatch: { $gte: 80, $lt: 85 } } }`
 
 * $size  用于查找所有数组中数据的个数是size所规定数量的数据
 
 格式：
 
-'db.collection.find( { field: { $size: 2 } } );'
+`db.collection.find( { field: { $size: 2 } } );`
 
 例子如下：
 
-'db.collection.find( { score: { $size: 1 } } );'
+`db.collection.find( { score: { $size: 1 } } );`
 
 
 
