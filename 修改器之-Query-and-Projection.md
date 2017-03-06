@@ -85,5 +85,18 @@ db.addressBook.find( { "zipCode" : { $type : "string" } } );  //String alias
 `db.collection.find( { score: { $size: 1 } } );`
 
 
+## projection 操作符
+* $ 用语查询数组中符合条件的第一个元素
+
+例子如下：
+
+`db.students.find( { semester: 1, grades: { $gte: 85 } },
+                  { "grades.$": 1 } )`
+
+结果如下：
+
+`{ "_id" : 1, "grades" : [ 87 ] }`
+
+*
 
 
