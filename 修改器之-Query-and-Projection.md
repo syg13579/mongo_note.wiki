@@ -127,4 +127,11 @@ db.addressBook.find( { "zipCode" : { $type : "string" } } );  //String alias
 
 `{ "_id" : 1, "students" : [ { "name" : "john", "school" : 102, "age" : 10 } ] }`
 
+* $slice  用于显示数组中的由slice规定个数的元素 
 
+格式：db.collection.find( { field: value }, { array: {$slice: count } } );  用于显示数据中前count个元素，count为负数时显示数据中后count个元素
+
+     db.collection.find( { field: value }, { array: {$slice: [skip,limit] } } ); 显示过滤掉前skip个元素后的limit个元素
+
+
+  
