@@ -66,6 +66,10 @@ db.addressBook.find( { "zipCode" : { $type : "string" } } );  //String alias
 
 * $elemMatch  用于查找所有数组中包含elemMatch规定的所有条件的数据
 
+   **和 projection中$elemMatch的区别 在于：**
+      * $elemMatch(projection) 是在find中的第二个{}中，$elemMatch(query)是在find中的第一个{}中
+      * $elemMatch(projection) 只显示第一个符合的结果，$elemMatch(query)显示所有的符合结果
+
 格式：
 
 `{ <field>: { $elemMatch: { <query1>, <query2>, ... } } }`
@@ -97,6 +101,30 @@ db.addressBook.find( { "zipCode" : { $type : "string" } } );  //String alias
 
 `{ "_id" : 1, "grades" : [ 87 ] }`
 
-*
+* $elemMatch    返回第一个符合elemMatch的数组元素 .   
+
+   **和 Array query中$elemMatch的区别 在于：**
+      * $elemMatch(projection) 是在find中的第二个{}中，$elemMatch(query)是在find中的第一个{}中
+      * $elemMatch(projection) 只显示第一个符合的结果，$elemMatch(query)显示所有的符合结果
+
+例子如下：
+
+`{
+ _id: 1,
+ zipcode: "63109",
+ students: [
+              { name: "john", school: 102, age: 10 },
+              { name: "jess", school: 102, age: 11 },
+              { name: "jeff", school: 108, age: 15 }
+           ]
+}`
+
+`db.schools.find( { zipcode: "63109" },
+                 { students: { $elemMatch: { school: 102, age: { $gt: 10} } } } )`
+
+
+结果如下
+
+`{ "_id" : 1, "students" : [ { "name" : "john", "school" : 102, "age" : 10 } ] }`
 
 
